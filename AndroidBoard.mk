@@ -79,13 +79,10 @@ PRODUCT_COPY_FILES += \
 	$(proprietary)/libOmxMpeg4Dec.so:system/lib/libOmxMpeg4Dec.so \
 	$(proprietary)/libOmxVidEnc.so:system/lib/libOmxVidEnc.so \
 	$(proprietary)/libopencorehw.so:system/lib/libopencorehw.so \
-	$(proprietary)/libpvasf.so:system/lib/libpvasf.so \
-	$(proprietary)/libpvasfreg.so:system/lib/libpvasfreg.so \
 	$(proprietary)/libqcamera.so:system/lib/libqcamera.so \
 	$(proprietary)/libspeech.so:system/lib/libspeech.so
 
 PRODUCT_COPY_FILES += \
-	$(proprietary)/lights.goldfish.so:system/lib/hw/lights.goldfish.so \
 	$(proprietary)/lights.msm7k.so:system/lib/hw/lights.msm7k.so \
 	$(proprietary)/sensors.trout.so:system/lib/hw/sensors.trout.so
 

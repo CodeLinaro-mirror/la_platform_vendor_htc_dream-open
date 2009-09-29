@@ -25,12 +25,9 @@ adb pull /system/lib/libOmxH264Dec.so proprietary/libOmxH264Dec.so
 adb pull /system/lib/libOmxMpeg4Dec.so proprietary/libOmxMpeg4Dec.so
 adb pull /system/lib/libOmxVidEnc.so proprietary/libOmxVidEnc.so
 adb pull /system/lib/libopencorehw.so proprietary/libopencorehw.so
-adb pull /system/lib/libpvasf.so proprietary/libpvasf.so
-adb pull /system/lib/libpvasfreg.so proprietary/libpvasfreg.so
 adb pull /system/lib/libqcamera.so proprietary/libqcamera.so
 adb pull /system/lib/libspeech.so proprietary/libspeech.so
 
-adb pull /system/lib/hw/lights.goldfish.so proprietary/lights.goldfish.so
 adb pull /system/lib/hw/lights.msm7k.so proprietary/lights.msm7k.so
 adb pull /system/lib/hw/sensors.trout.so proprietary/sensors.trout.so
 
