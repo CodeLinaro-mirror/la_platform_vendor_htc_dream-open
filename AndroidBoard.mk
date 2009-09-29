@@ -14,6 +14,8 @@ $(file): $(TARGET_PREBUILT_KERNEL) | $(ACP)
 # keyboard layouts
 #
 PRODUCT_COPY_FILES += \
+	$(LOCAL_PATH)/trout-keypad-v3.kl:system/usr/keylayout/trout-keypad.kl \
+	$(LOCAL_PATH)/trout-keypad-v3.kl:system/usr/keylayout/trout-keypad-v2.kl \
 	$(LOCAL_PATH)/trout-keypad-v3.kl:system/usr/keylayout/trout-keypad-v3.kl \
 	$(LOCAL_PATH)/trout-keypad-qwertz.kl:system/usr/keylayout/trout-keypad-qwertz.kl \
 	$(LOCAL_PATH)/h2w_headset.kl:system/usr/keylayout/h2w_headset.kl
@@ -25,6 +27,14 @@ PRODUCT_COPY_FILES += \
 
 # keyboard maps
 #
+include $(CLEAR_VARS)
+LOCAL_SRC_FILES := trout-keypad.kcm
+include $(BUILD_KEY_CHAR_MAP)
+
+include $(CLEAR_VARS)
+LOCAL_SRC_FILES := trout-keypad-v2.kcm
+include $(BUILD_KEY_CHAR_MAP)
+
 include $(CLEAR_VARS)
 LOCAL_SRC_FILES := trout-keypad-v3.kcm
 include $(BUILD_KEY_CHAR_MAP)
