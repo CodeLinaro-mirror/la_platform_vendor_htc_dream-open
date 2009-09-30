@@ -67,13 +67,11 @@ PRODUCT_COPY_FILES += \
 	$(proprietary)/AudioFilter.csv:system/etc/AudioFilter.csv \
 	$(proprietary)/AudioPara4.csv:system/etc/AudioPara4.csv \
 	$(proprietary)/AudioPreProcess.csv:system/etc/AudioPreProcess.csv \
-	$(proprietary)/gps.conf:system/etc/gps.conf \
 	$(proprietary)/brf6300.bin:system/etc/firmware/brf6300.bin \
+	$(proprietary)/gps.conf:system/etc/gps.conf \
 	$(proprietary)/Fw1251r1c.bin:system/etc/wifi/Fw1251r1c.bin
 
 PRODUCT_COPY_FILES += \
+	$(proprietary)/sensors.trout.so:system/lib/hw/sensors.trout.so \
 	$(proprietary)/libhtc_acoustic.so:system/lib/libhtc_acoustic.so \
-	$(proprietary)/libhtc_ril.so:system/lib/libhtc_ril.so \
-
-PRODUCT_COPY_FILES += \
-	$(proprietary)/sensors.trout.so:system/lib/hw/sensors.trout.so
+	$(proprietary)/libhtc_ril.so:system/lib/libhtc_ril.so
