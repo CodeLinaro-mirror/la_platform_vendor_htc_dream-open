@@ -8,24 +8,18 @@ adb pull /system/etc/AudioPreProcess.csv proprietary/AudioPreProcess.csv
 adb pull /system/etc/firmware/brf6300.bin proprietary/brf6300.bin
 adb pull /system/etc/gps.conf proprietary/gps.conf
 adb pull /system/etc/wifi/Fw1251r1c.bin proprietary/Fw1251r1c.bin
-adb pull /system/etc/wifi/tiwlan.ini proprietary/tiwlan.ini
 
 adb pull /system/lib/libhtc_acoustic.so proprietary/libhtc_acoustic.so
 adb pull /system/lib/libhtc_ril.so proprietary/libhtc_ril.so
-adb pull /system/lib/libjni_pinyinime.so proprietary/libjni_pinyinime.so
-adb pull /system/lib/libmm-adspsvc.so proprietary/libmm-adspsvc.so
-adb pull /system/lib/libOmxCore.so proprietary/libOmxCore.so
-adb pull /system/lib/libOmxH264Dec.so proprietary/libOmxH264Dec.so
-adb pull /system/lib/libOmxMpeg4Dec.so proprietary/libOmxMpeg4Dec.so
-adb pull /system/lib/libOmxVidEnc.so proprietary/libOmxVidEnc.so
-adb pull /system/lib/libopencorehw.so proprietary/libopencorehw.so
-adb pull /system/lib/libspeech.so proprietary/libspeech.so
 
-adb pull /system/lib/hw/lights.msm7k.so proprietary/lights.msm7k.so
 adb pull /system/lib/hw/sensors.trout.so proprietary/sensors.trout.so
 
 (cd ../common-open/akmd && ./extract-files.sh)
+(cd ../../qcom/android-open/libopencorehw && ./extract-files.sh)
+(cd ../../qcom/android-open/loc_api && ./extract-files.sh)
+(cd ../../qcom/android-open/pvomx && ./extract-files.sh)
 (cd ../../qcom/proprietary-open/dsp/libqcamera && ./extract-files.sh)
+(cd ../../qcom/proprietary-open/dsp/mm && ./extract-files.sh)
 (cd ../../qcom/proprietary-open/libaudioeq && ./extract-files.sh)
 (cd ../../qcom/proprietary-open/libgps && ./extract-files.sh)
 (cd ../../qcom/proprietary-open/libhgl && ./extract-files.sh)
