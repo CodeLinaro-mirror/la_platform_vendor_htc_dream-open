@@ -73,10 +73,6 @@ PRODUCT_COPY_FILES += \
 	$(proprietary)/Fw1251r1c.bin:system/etc/wifi/Fw1251r1c.bin
 
 PRODUCT_COPY_FILES += \
-	$(proprietary)/libaudioeq.so:system/lib/libaudioeq.so \
-	$(proprietary)/libcamera.so:system/lib/libcamera.so \
-	$(proprietary)/libgps.so:system/lib/libgps.so \
-	$(proprietary)/libhgl.so:system/lib/libhgl.so \
 	$(proprietary)/libhtc_acoustic.so:system/lib/libhtc_acoustic.so \
 	$(proprietary)/libhtc_ril.so:system/lib/libhtc_ril.so \
 	$(proprietary)/libjni_pinyinime.so:system/lib/libjni_pinyinime.so \
@@ -86,13 +82,8 @@ PRODUCT_COPY_FILES += \
 	$(proprietary)/libOmxMpeg4Dec.so:system/lib/libOmxMpeg4Dec.so \
 	$(proprietary)/libOmxVidEnc.so:system/lib/libOmxVidEnc.so \
 	$(proprietary)/libopencorehw.so:system/lib/libopencorehw.so \
-	$(proprietary)/libqcamera.so:system/lib/libqcamera.so \
 	$(proprietary)/libspeech.so:system/lib/libspeech.so
 
 PRODUCT_COPY_FILES += \
 	$(proprietary)/lights.msm7k.so:system/lib/hw/lights.msm7k.so \
 	$(proprietary)/sensors.trout.so:system/lib/hw/sensors.trout.so
-
-PRODUCT_COPY_FILES += \
-	$(proprietary)/libcamera.so:obj/lib/libcamera.so \
-	$(proprietary)/libgps.so:obj/lib/libgps.so
