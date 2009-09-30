@@ -64,9 +64,6 @@ PRODUCT_COPY_FILES += \
 proprietary := $(LOCAL_PATH)/proprietary
 
 PRODUCT_COPY_FILES += \
-	$(proprietary)/akmd:system/bin/akmd
-
-PRODUCT_COPY_FILES += \
 	$(proprietary)/AudioFilter.csv:system/etc/AudioFilter.csv \
 	$(proprietary)/AudioPara4.csv:system/etc/AudioPara4.csv \
 	$(proprietary)/AudioPreProcess.csv:system/etc/AudioPreProcess.csv \

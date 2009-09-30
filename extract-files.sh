@@ -2,8 +2,6 @@
 
 mkdir -p proprietary
 
-adb pull /system/bin/akmd proprietary/akmd
-
 adb pull /system/etc/AudioFilter.csv proprietary/AudioFilter.csv
 adb pull /system/etc/AudioPara4.csv proprietary/AudioPara4.csv
 adb pull /system/etc/AudioPreProcess.csv proprietary/AudioPreProcess.csv
@@ -31,4 +29,4 @@ adb pull /system/lib/libspeech.so proprietary/libspeech.so
 adb pull /system/lib/hw/lights.msm7k.so proprietary/lights.msm7k.so
 adb pull /system/lib/hw/sensors.trout.so proprietary/sensors.trout.so
 
-chmod 755 proprietary/akmd
+(cd ../common-open/akmd && ./extract-files.sh)
