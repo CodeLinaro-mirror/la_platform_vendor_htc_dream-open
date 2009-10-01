@@ -15,6 +15,7 @@ adb pull /system/lib/libhtc_ril.so proprietary/libhtc_ril.so
 adb pull /system/lib/hw/sensors.trout.so proprietary/sensors.trout.so
 
 (cd ../common-open/akmd && ./extract-files.sh)
+(cd ../../pv-open && ./extract-files.sh)
 (cd ../../qcom/android-open/libopencorehw && ./extract-files.sh)
 (cd ../../qcom/android-open/loc_api && ./extract-files.sh)
 (cd ../../qcom/android-open/pvomx && ./extract-files.sh)
