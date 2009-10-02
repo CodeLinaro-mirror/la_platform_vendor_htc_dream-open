@@ -61,17 +61,15 @@ PRODUCT_COPY_FILES += \
 
 # htc proprietary code
 #
-proprietary := $(LOCAL_PATH)/proprietary
+PRODUCT_COPY_FILES += \
+	$(LOCAL_PATH)/proprietary/AudioFilter.csv:system/etc/AudioFilter.csv \
+	$(LOCAL_PATH)/proprietary/AudioPara4.csv:system/etc/AudioPara4.csv \
+	$(LOCAL_PATH)/proprietary/AudioPreProcess.csv:system/etc/AudioPreProcess.csv \
+	$(LOCAL_PATH)/proprietary/brf6300.bin:system/etc/firmware/brf6300.bin \
+	$(LOCAL_PATH)/proprietary/gps.conf:system/etc/gps.conf \
+	$(LOCAL_PATH)/proprietary/Fw1251r1c.bin:system/etc/wifi/Fw1251r1c.bin
 
 PRODUCT_COPY_FILES += \
-	$(proprietary)/AudioFilter.csv:system/etc/AudioFilter.csv \
-	$(proprietary)/AudioPara4.csv:system/etc/AudioPara4.csv \
-	$(proprietary)/AudioPreProcess.csv:system/etc/AudioPreProcess.csv \
-	$(proprietary)/brf6300.bin:system/etc/firmware/brf6300.bin \
-	$(proprietary)/gps.conf:system/etc/gps.conf \
-	$(proprietary)/Fw1251r1c.bin:system/etc/wifi/Fw1251r1c.bin
-
-PRODUCT_COPY_FILES += \
-	$(proprietary)/sensors.trout.so:system/lib/hw/sensors.trout.so \
-	$(proprietary)/libhtc_acoustic.so:system/lib/libhtc_acoustic.so \
-	$(proprietary)/libhtc_ril.so:system/lib/libhtc_ril.so
+	$(LOCAL_PATH)/proprietary/sensors.trout.so:system/lib/hw/sensors.trout.so \
+	$(LOCAL_PATH)/proprietary/libhtc_acoustic.so:system/lib/libhtc_acoustic.so \
+	$(LOCAL_PATH)/proprietary/libhtc_ril.so:system/lib/libhtc_ril.so
