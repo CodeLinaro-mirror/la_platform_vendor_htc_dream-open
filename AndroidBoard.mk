@@ -1,7 +1,5 @@
 LOCAL_PATH := $(call my-dir)
 
-# kernel binary
-#
 ifeq ($(TARGET_PREBUILT_KERNEL),)
 TARGET_PREBUILT_KERNEL := $(LOCAL_PATH)/kernel
 endif
@@ -11,22 +9,51 @@ ALL_PREBUILT += $(file)
 $(file): $(TARGET_PREBUILT_KERNEL) | $(ACP)
 	$(transform-prebuilt-to-target)
 
-# keyboard layouts
-#
-PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/trout-keypad-v3.kl:system/usr/keylayout/trout-keypad.kl \
-	$(LOCAL_PATH)/trout-keypad-v3.kl:system/usr/keylayout/trout-keypad-v2.kl \
-	$(LOCAL_PATH)/trout-keypad-v3.kl:system/usr/keylayout/trout-keypad-v3.kl \
-	$(LOCAL_PATH)/trout-keypad-qwertz.kl:system/usr/keylayout/trout-keypad-qwertz.kl \
-	$(LOCAL_PATH)/h2w_headset.kl:system/usr/keylayout/h2w_headset.kl
+file := $(TARGET_OUT)/lib/libhtc_ril.so
+ALL_PREBUILT += $(file)
+$(file) : $(LOCAL_PATH)/proprietary/libhtc_ril.so | $(ACP)
+	$(transform-prebuilt-to-target)
 
-# default apns list
-#
-PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/apns.xml:system/etc/apns-conf.xml
+file := $(TARGET_OUT)/lib/libhtc_acoustic.so
+ALL_PREBUILT += $(file)
+$(file) : $(LOCAL_PATH)/proprietary/libhtc_acoustic.so | $(ACP)
+	$(transform-prebuilt-to-target)
 
-# keyboard maps
-#
+file := $(TARGET_OUT_KEYLAYOUT)/trout-keypad.kl
+ALL_PREBUILT += $(file)
+$(file) : $(LOCAL_PATH)/trout-keypad.kl | $(ACP)
+	$(transform-prebuilt-to-target)
+
+file := $(TARGET_OUT_KEYLAYOUT)/trout-keypad-v2.kl
+ALL_PREBUILT += $(file)
+$(file) : $(LOCAL_PATH)/trout-keypad-v2.kl | $(ACP)
+	$(transform-prebuilt-to-target)
+
+file := $(TARGET_OUT_KEYLAYOUT)/trout-keypad-v3.kl
+ALL_PREBUILT += $(file)
+$(file) : $(LOCAL_PATH)/trout-keypad-v3.kl | $(ACP)
+	$(transform-prebuilt-to-target)
+
+file := $(TARGET_OUT_KEYLAYOUT)/trout-keypad-qwertz.kl
+ALL_PREBUILT += $(file)
+$(file) : $(LOCAL_PATH)/trout-keypad-qwertz.kl | $(ACP)
+	$(transform-prebuilt-to-target)
+
+file := $(TARGET_OUT_KEYLAYOUT)/h2w_headset.kl
+ALL_PREBUILT += $(file)
+$(file) : $(LOCAL_PATH)/h2w_headset.kl | $(ACP)
+	$(transform-prebuilt-to-target)
+
+file := $(TARGET_OUT)/etc/firmware/brf6300.bin
+ALL_PREBUILT += $(file)
+$(file) : $(LOCAL_PATH)/proprietary/brf6300.bin | $(ACP)
+	$(transform-prebuilt-to-target)
+
+file := $(TARGET_ROOT_OUT)/init.trout.rc
+ALL_PREBUILT += $(file)
+$(file) : $(LOCAL_PATH)/init.trout.rc | $(ACP)
+	$(transform-prebuilt-to-target)
+
 include $(CLEAR_VARS)
 LOCAL_SRC_FILES := trout-keypad.kcm
 include $(BUILD_KEY_CHAR_MAP)
@@ -43,33 +70,48 @@ include $(CLEAR_VARS)
 LOCAL_SRC_FILES := trout-keypad-qwertz.kcm
 include $(BUILD_KEY_CHAR_MAP)
 
-# board specific init.rc
+# This will install the file in /system/etc
 #
-PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/init.trout.rc:root/init.trout.rc
+include $(CLEAR_VARS)
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE := AudioFilter.csv
+LOCAL_SRC_FILES := proprietary/$(LOCAL_MODULE)
+include $(BUILD_PREBUILT)
 
-# prebuilt wifi driver
-#
-PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/wlan.ko:system/lib/modules/wlan.ko
+include $(CLEAR_VARS)
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE := AudioPreProcess.csv
+LOCAL_SRC_FILES := proprietary/$(LOCAL_MODULE)
+include $(BUILD_PREBUILT)
 
-# vold.conf
-#
-#
-PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/vold.conf:system/etc/vold.conf
+include $(CLEAR_VARS)
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE := vold.conf
+LOCAL_SRC_FILES := $(LOCAL_MODULE)
+include $(BUILD_PREBUILT)
 
-# htc proprietary code
-#
+# WiFi driver and firmware
+local_target_dir := $(TARGET_OUT_ETC)/wifi
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := Fw1251r1c.bin
+LOCAL_MODULE_TAGS := user
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(local_target_dir)
+LOCAL_SRC_FILES := proprietary/$(LOCAL_MODULE)
+include $(BUILD_PREBUILT)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := wlan.ko
+LOCAL_MODULE_TAGS := user
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(TARGET_OUT)/lib/modules
+LOCAL_SRC_FILES := $(LOCAL_MODULE)
+include $(BUILD_PREBUILT)
+
 PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/proprietary/AudioFilter.csv:system/etc/AudioFilter.csv \
+	$(LOCAL_PATH)/proprietary/sensors.trout.so:system/lib/hw/sensors.trout.so
+
+PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/proprietary/AudioPara4.csv:system/etc/AudioPara4.csv \
-	$(LOCAL_PATH)/proprietary/AudioPreProcess.csv:system/etc/AudioPreProcess.csv \
-	$(LOCAL_PATH)/proprietary/brf6300.bin:system/etc/firmware/brf6300.bin \
-	$(LOCAL_PATH)/proprietary/gps.conf:system/etc/gps.conf \
-	$(LOCAL_PATH)/proprietary/Fw1251r1c.bin:system/etc/wifi/Fw1251r1c.bin
-
-PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/proprietary/sensors.trout.so:system/lib/hw/sensors.trout.so \
-	$(LOCAL_PATH)/proprietary/libhtc_acoustic.so:system/lib/libhtc_acoustic.so \
-	$(LOCAL_PATH)/proprietary/libhtc_ril.so:system/lib/libhtc_ril.so
+	$(LOCAL_PATH)/proprietary/gps.conf:system/etc/gps.conf
