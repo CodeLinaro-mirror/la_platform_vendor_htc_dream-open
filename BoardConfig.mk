@@ -23,7 +23,7 @@ BOARD_HAVE_BLUETOOTH := true
 
 TARGET_HARDWARE_3D := false
 
-BOARD_GPS_LIBRARIES := libgps
+BOARD_GPS_LIBRARIES := libgps librpc
 
 BOARD_VENDOR_USE_AKMD := true
 
