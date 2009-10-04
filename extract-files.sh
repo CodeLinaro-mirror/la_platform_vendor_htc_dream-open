@@ -14,14 +14,4 @@ adb pull /system/lib/libhtc_ril.so proprietary/libhtc_ril.so
 
 adb pull /system/lib/hw/sensors.trout.so proprietary/sensors.trout.so
 
-(cd ../common-open/akmd && ./extract-files.sh)
-(cd ../prebuilt-open && ./extract-files.sh)
-(cd ../../pv-open && ./extract-files.sh)
-(cd ../../qcom/android-open/libopencorehw && ./extract-files.sh)
-(cd ../../qcom/android-open/loc_api && ./extract-files.sh)
-(cd ../../qcom/android-open/pvomx && ./extract-files.sh)
-(cd ../../qcom/proprietary-open/dsp/libqcamera && ./extract-files.sh)
-(cd ../../qcom/proprietary-open/dsp/mm && ./extract-files.sh)
-(cd ../../qcom/proprietary-open/libaudioeq && ./extract-files.sh)
-(cd ../../qcom/proprietary-open/libgps && ./extract-files.sh)
-(cd ../../qcom/proprietary-open/libhgl && ./extract-files.sh)
+./common.sh extract-files
