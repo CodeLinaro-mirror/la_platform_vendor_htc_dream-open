@@ -111,7 +111,3 @@ include $(BUILD_PREBUILT)
 
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/proprietary/sensors.trout.so:system/lib/hw/sensors.trout.so
-
-PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/proprietary/AudioPara4.csv:system/etc/AudioPara4.csv \
-	$(LOCAL_PATH)/proprietary/gps.conf:system/etc/gps.conf
