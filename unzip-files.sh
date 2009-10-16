@@ -4,7 +4,7 @@ mkdir -p proprietary
 
 ZIP=signed-dream_devphone_userdebug-ota-14721.zip
 
-unzip -j -o ../../../signed-google_ion-ota-14721.zip system/etc/AudioFilter.csv system/etc/AudioPara4.csv system/etc/AudioPreProcess.csv system/etc/firmware/brf6300.bin system/etc/gps.conf system/etc/wifi/Fw1251r1c.bin system/lib/libhtc_acoustic.so system/lib/libhtc_ril.so system/lib/hw/sensors.trout.so -d proprietary
+unzip -j -o ../../../$ZIP system/etc/AudioFilter.csv system/etc/AudioPara4.csv system/etc/AudioPreProcess.csv system/etc/firmware/brf6300.bin system/etc/gps.conf system/etc/wifi/Fw1251r1c.bin system/lib/libhtc_acoustic.so system/lib/libhtc_ril.so system/lib/hw/sensors.trout.so -d proprietary
 touch proprietary/*
 
 (cd ../common-open/akmd && ./unzip-files.sh $ZIP)
