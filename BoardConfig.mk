@@ -27,7 +27,7 @@ BOARD_GPS_LIBRARIES := libgps librpc
 
 BOARD_VENDOR_USE_AKMD := true
 
-USE_PV_WINDOWS_MEDIA := true
+USE_PV_WINDOWS_MEDIA := false
 
 BOARD_USE_HTC_APPS := true
 
