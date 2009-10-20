@@ -17,7 +17,7 @@
 # To be included directly by a product makefile; do not use inherit-product.
 
 PRODUCT_COPY_FILES += \
-	vendor/htc/dream-open/proprietary/AudioPara4.csv:system/etc/AudioPara4.csv \
-	vendor/htc/dream-open/proprietary/gps.conf:system/etc/gps.conf
+	vendor/htc/dream-open/proprietary/AudioPara4_US.csv:system/etc/AudioPara4.csv \
+	vendor/htc/dream-open/proprietary/gps.conf_US:system/etc/gps.conf
 
 include vendor/htc/dream-open/device_dream.mk
