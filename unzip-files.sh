@@ -4,7 +4,17 @@ mkdir -p proprietary
 
 ZIP=signed-dream_devphone_userdebug-ota-14721.zip
 
-unzip -j -o ../../../$ZIP system/etc/AudioFilter.csv system/etc/AudioPara4.csv system/etc/AudioPreProcess.csv system/etc/firmware/brf6300.bin system/etc/gps.conf system/etc/wifi/Fw1251r1c.bin system/lib/libhtc_acoustic.so system/lib/libhtc_ril.so system/lib/hw/sensors.trout.so -d proprietary
+if test -d htc ; then
+    cp -f htc/AudioFilter.csv htc/AudioPara4_EU.csv htc/AudioPara4_US.csv htc/AudioPreProcess.csv htc/libhtc_acoustic.so proprietary
+else
+    unzip -j -o ../../../$ZIP system/etc/AudioFilter.csv system/etc/AudioPara4.csv system/etc/AudioPreProcess.csv system/etc/gps.conf system/lib/libhtc_acoustic.so -d proprietary
+    mv -f proprietary/AudioPara4.csv proprietary/AudioPara4_US.csv
+    cp -f proprietary/AudioPara4_US.csv proprietary/AudioPara4_EU.csv
+    echo WARNING no EU version of AudioPara4.csv, using US version in EU builds
+fi
+unzip -j -o ../../../$ZIP system/etc/firmware/brf6300.bin system/etc/gps.conf system/etc/wifi/Fw1251r1c.bin system/lib/libhtc_ril.so system/lib/hw/sensors.trout.so -d proprietary
+mv -f proprietary/gps.conf proprietary/gps.conf_US
+sed s/north-america/europe/ < proprietary/gps.conf_US > proprietary/gps.conf_EU
 touch proprietary/*
 
 (cd ../common-open/akmd && ./unzip-files.sh $ZIP)
