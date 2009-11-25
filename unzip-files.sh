@@ -12,7 +12,7 @@ else
     cp -f proprietary/AudioPara4_US.csv proprietary/AudioPara4_EU.csv
     echo WARNING no EU version of AudioPara4.csv, using US version in EU builds
 fi
-unzip -j -o ../../../$ZIP system/etc/firmware/brf6300.bin system/etc/gps.conf system/etc/wifi/Fw1251r1c.bin system/lib/libhtc_ril.so system/lib/hw/sensors.trout.so -d proprietary
+unzip -j -o ../../../$ZIP system/etc/firmware/brf6300.bin system/etc/gps.conf system/etc/wifi/Fw1251r1c.bin system/lib/libhtc_ril.so -d proprietary
 mv -f proprietary/gps.conf proprietary/gps.conf_US
 sed s/north-america/europe/ < proprietary/gps.conf_US > proprietary/gps.conf_EU
 touch proprietary/*
